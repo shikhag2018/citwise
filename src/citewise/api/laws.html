@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All laws - CiteWise</title>
+<style>
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #111b21; background: #ffffff; }
+  header { position: sticky; top: 0; padding: 16px; background: #f0f2f5; }
+  h1 { margin: 0 0 10px; font-size: 19px; }
+  input { box-sizing: border-box; width: 100%; padding: 10px 12px; font: inherit;
+    border: 1px solid #d1d7db; border-radius: 8px; }
+  h2 { margin: 20px 16px 4px; font-size: 13px; color: #00775c; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  a { display: block; padding: 10px 16px; color: inherit; text-decoration: none;
+    border-bottom: 1px solid #e9edef; }
+  a:hover, a:focus { background: #f5f6f6; }
+  small { display: block; color: #667781; }
+  #none { padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>All laws</h1>
+  <input id="search" type="search" placeholder="Search by name or year" aria-label="Search the laws">
+</header>
+<main><!-- LAWS --></main>
+<p id="none" hidden>No law with this name. Try fewer words.</p>
+<script>
+  // Hide every law that doesn't have all the typed words.
+  const search = document.getElementById("search");
+  search.addEventListener("input", () => {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let found = 0;
+    for (const section of document.querySelectorAll("section")) {
+      let inSection = 0;
+      for (const row of section.querySelectorAll("li")) {
+        const text = row.textContent.toLowerCase();
+        row.hidden = !words.every((word) => text.includes(word));
+        if (!row.hidden) inSection++;
+      }
+      section.hidden = inSection === 0;
+      found += inSection;
+    }
+    document.getElementById("none").hidden = found > 0;
+  });
+  // Inside the chat page, ask that page to open the law in its reader panel.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || window.parent === window || event.metaKey || event.ctrlKey) return;
+    event.preventDefault();
+    window.parent.postMessage({ openLaw: link.getAttribute("href") }, window.location.origin);
+  });
+</script>
+</body>
+</html>

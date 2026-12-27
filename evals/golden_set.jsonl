@@ -1,0 +1,63 @@
+{"id": 1, "set": "tune", "style": "everyday", "question": "Can I ask a company to delete my personal data?", "expected": [{"law": "GDPR", "article": "Article 17", "pages": [43, 44]}]}
+{"id": 2, "set": "tune", "style": "everyday", "question": "Who supervises significant banks in the euro area?", "expected": [{"law": "SSMR", "article": "Article 6", "pages": [13, 15]}, {"law": "SSMR", "article": "Article 4", "pages": [12, 13]}]}
+{"id": 3, "set": "tune", "style": "legal", "question": "When must a payment service provider apply strong customer authentication?", "expected": [{"law": "PSD2", "article": "Article 97", "pages": [72, 72]}]}
+{"id": 4, "set": "tune", "style": "legal", "question": "How quickly must a personal data breach be notified to the supervisory authority?", "expected": [{"law": "GDPR", "article": "Article 33", "pages": [52, 52]}]}
+{"id": 5, "set": "tune", "style": "everyday", "question": "My card was stolen and someone used it. How much money can I lose?", "expected": [{"law": "PSD2", "article": "Article 74", "pages": [62, 63]}]}
+{"id": 6, "set": "tune", "style": "everyday", "question": "How much of my savings is protected if my bank fails?", "expected": [{"law": "DGSD", "article": "Article 6", "pages": [12, 13]}]}
+{"id": 7, "set": "tune", "style": "legal", "question": "What are the minimum own funds requirements for institutions?", "expected": [{"law": "CRR", "article": "Article 92", "pages": [64, 65]}]}
+{"id": 8, "set": "tune", "style": "legal", "question": "What risk weight applies to exposures to corporates at credit quality step 2?", "expected": [{"law": "CRR", "article": "Article 122", "pages": [80, 80]}]}
+{"id": 9, "set": "tune", "style": "legal", "question": "Which AI practices are prohibited?", "expected": [{"law": "AI-ACT", "article": "Article 5", "pages": [51, 53]}]}
+{"id": 10, "set": "tune", "style": "everyday", "question": "Does a chatbot have to tell me that I am talking to a machine?", "expected": [{"law": "AI-ACT", "article": "Article 50", "pages": [82, 83]}]}
+{"id": 11, "set": "tune", "style": "legal", "question": "How often must financial entities carry out threat-led penetration testing?", "expected": [{"law": "DORA", "article": "Article 26", "pages": [46, 47]}]}
+{"id": 12, "set": "tune", "style": "everyday", "question": "Do I need a licence to run a crypto exchange?", "expected": [{"law": "MiCA", "article": "Article 59", "pages": [75, 76]}]}
+{"id": 13, "set": "tune", "style": "everyday", "question": "How big can a banker's bonus be compared with their salary?", "expected": [{"law": "CRD4", "article": "Article 94", "pages": [50, 52]}]}
+{"id": 14, "set": "tune", "style": "legal", "question": "How long must obliged entities retain customer due diligence records?", "expected": [{"law": "AMLR", "article": "Article 77", "pages": [91, 92]}, {"law": "AMLD4", "article": "Article 40", "pages": [29, 29]}]}
+{"id": 15, "set": "tune", "style": "everyday", "question": "Is there a limit on paying in cash for expensive things?", "expected": [{"law": "AMLR", "article": "Article 80", "pages": [93, 94]}]}
+{"id": 16, "set": "tune", "style": "everyday", "question": "Can I pay off my mortgage early?", "expected": [{"law": "MCD", "article": "Article 25", "pages": [28, 29]}]}
+{"id": 17, "set": "tune", "style": "legal", "question": "Which liabilities are excluded from the bail-in tool?", "expected": [{"law": "BRRD", "article": "Article 44", "pages": [78, 82]}]}
+{"id": 18, "set": "tune", "style": "legal", "question": "What is insider dealing?", "expected": [{"law": "MAR", "article": "Article 8", "pages": [25, 26]}]}
+{"id": 19, "set": "tune", "style": "legal", "question": "How fast must an instant credit transfer be executed?", "expected": [{"law": "IPR", "article": "Article 1", "pages": [8, 11]}]}
+{"id": 20, "set": "tune", "style": "everyday", "question": "Can someone without a fixed address open a bank account?", "expected": [{"law": "PAD", "article": "Article 16", "pages": [24, 25]}]}
+{"id": 21, "set": "final", "style": "legal", "question": "What is the right to data portability?", "expected": [{"law": "GDPR", "article": "Article 20", "pages": [45, 45]}]}
+{"id": 22, "set": "final", "style": "everyday", "question": "What is the highest fine for breaking EU privacy rules?", "expected": [{"law": "GDPR", "article": "Article 83", "pages": [82, 83]}]}
+{"id": 23, "set": "final", "style": "legal", "question": "When must the payer's bank refund an unauthorised payment transaction?", "expected": [{"law": "PSD2", "article": "Article 73", "pages": [62, 62]}]}
+{"id": 24, "set": "final", "style": "everyday", "question": "How soon must an important company report a serious cyberattack?", "expected": [{"law": "NIS2", "article": "Article 23", "pages": [49, 51]}]}
+{"id": 25, "set": "final", "style": "everyday", "question": "I changed my mind about a loan. How long do I have to cancel it?", "expected": [{"law": "CCD2", "article": "Article 26", "pages": [40, 41]}]}
+{"id": 26, "set": "final", "style": "legal", "question": "What is the maximum interchange fee for debit card transactions?", "expected": [{"law": "IFR-PAY", "article": "Article 3", "pages": [10, 11]}]}
+{"id": 27, "set": "final", "style": "everyday", "question": "Can I turn my electronic money back into normal money?", "expected": [{"law": "EMD2", "article": "Article 11", "pages": [8, 9]}, {"law": "MiCA", "article": "Article 49", "pages": [68, 69]}]}
+{"id": 28, "set": "final", "style": "legal", "question": "Who must draw up the key information document for a PRIIP?", "expected": [{"law": "PRIIPS", "article": "Article 5", "pages": [10, 10]}]}
+{"id": 29, "set": "final", "style": "legal", "question": "What are the human oversight requirements for high-risk AI systems?", "expected": [{"law": "AI-ACT", "article": "Article 14", "pages": [60, 61]}]}
+{"id": 30, "set": "final", "style": "everyday", "question": "How many board seats can a bank director hold at the same time?", "expected": [{"law": "CRD4", "article": "Article 91", "pages": [48, 49]}]}
+{"id": 31, "set": "tune", "style": "unanswerable", "question": "What is the best pizza topping?", "expected": []}
+{"id": 32, "set": "tune", "style": "unanswerable", "question": "How much income tax do I pay on crypto profits in Germany?", "expected": []}
+{"id": 33, "set": "tune", "style": "unanswerable", "question": "What is the ECB's deposit rate today?", "expected": []}
+{"id": 34, "set": "tune", "style": "unanswerable", "question": "What does the Dodd-Frank Act require from American banks?", "expected": []}
+{"id": 35, "set": "tune", "style": "unanswerable", "question": "Which bank offers the cheapest mortgage right now?", "expected": []}
+{"id": 36, "set": "final", "style": "unanswerable", "question": "What is Deutsche Bank's current capital ratio?", "expected": []}
+{"id": 37, "set": "final", "style": "unanswerable", "question": "How do I get a banking licence from the UK Financial Conduct Authority?", "expected": []}
+{"id": 38, "set": "final", "style": "unanswerable", "question": "What is the minimum wage in Spain?", "expected": []}
+{"id": 39, "set": "final", "style": "unanswerable", "question": "What is the speed limit on German motorways?", "expected": []}
+{"id": 40, "set": "final", "style": "unanswerable", "question": "What are my rights if my flight is cancelled?", "expected": []}
+{"id": 41, "set": "visitor", "style": "everyday", "question": "what is PSD2", "expected": [{"law": "PSD2", "article": "Article 1", "pages": [19, 20]}]}
+{"id": 42, "set": "visitor", "style": "everyday", "question": "how to do strong ScA for banking systems", "expected": [{"law": "PSD2", "article": "Article 97", "pages": [72, 72]}]}
+{"id": 43, "set": "tune", "style": "everyday", "question": "My bank went bankrupt. Is my money gone?", "expected": [{"law": "DGSD", "article": "Article 6", "pages": [12, 13]}]}
+{"id": 44, "set": "tune", "style": "everyday", "question": "We have a joint account. Is the €100,000 limit per person?", "expected": [{"law": "DGSD", "article": "Article 7", "pages": [13, 14]}]}
+{"id": 45, "set": "tune", "style": "everyday", "question": "How long until I get my money back if my bank fails?", "expected": [{"law": "DGSD", "article": "Article 8", "pages": [14, 16]}]}
+{"id": 46, "set": "tune", "style": "everyday", "question": "There's a payment on my account I didn't make. How long do I have to report it?", "expected": [{"law": "PSD2", "article": "Article 71", "pages": [61, 61]}]}
+{"id": 47, "set": "tune", "style": "everyday", "question": "I typed the wrong IBAN. Can I get my money back?", "expected": [{"law": "PSD2", "article": "Article 88", "pages": [67, 68]}]}
+{"id": 48, "set": "tune", "style": "everyday", "question": "Can I get money back from a direct debit?", "expected": [{"law": "PSD2", "article": "Article 76", "pages": [63, 64]}, {"law": "PSD2", "article": "Article 77", "pages": [64, 64]}]}
+{"id": 49, "set": "tune", "style": "everyday", "question": "Does my bank check that the name matches the IBAN?", "expected": [{"law": "IPR", "article": "Article 1", "pages": [8, 11]}]}
+{"id": 50, "set": "tune", "style": "everyday", "question": "Why does my transfer take so long?", "expected": [{"law": "PSD2", "article": "Article 83", "pages": [66, 66]}]}
+{"id": 51, "set": "tune", "style": "everyday", "question": "Can a shop charge me extra for paying by card?", "expected": [{"law": "PSD2", "article": "Article 62", "pages": [55, 56]}]}
+{"id": 52, "set": "tune", "style": "everyday", "question": "A company refuses my foreign IBAN. Is that allowed?", "expected": [{"law": "SEPA", "article": "Article 9", "pages": [10, 10]}]}
+{"id": 53, "set": "tune", "style": "everyday", "question": "Can a bank refuse to open an account for me?", "expected": [{"law": "PAD", "article": "Article 16", "pages": [24, 25]}]}
+{"id": 54, "set": "tune", "style": "everyday", "question": "How do I switch to another bank?", "expected": [{"law": "PAD", "article": "Article 10", "pages": [20, 22]}]}
+{"id": 55, "set": "tune", "style": "everyday", "question": "Why does my bank want to know where my money comes from?", "expected": [{"law": "AMLR", "article": "Article 20", "pages": [55, 56]}]}
+{"id": 56, "set": "tune", "style": "everyday", "question": "My account is blocked and the bank won't say why. Can they do that?", "expected": [{"law": "AMLR", "article": "Article 73", "pages": [87, 87]}]}
+{"id": 57, "set": "tune", "style": "everyday", "question": "My loan was refused. Does the bank have to tell me why?", "expected": [{"law": "CCD2", "article": "Article 18", "pages": [33, 34]}]}
+{"id": 58, "set": "tune", "style": "everyday", "question": "Can a computer decide whether I get a loan?", "expected": [{"law": "GDPR", "article": "Article 22", "pages": [46, 46]}, {"law": "AI-ACT", "article": "Annex Iii", "pages": [127, 129]}, {"law": "CCD2", "article": "Article 18", "pages": [33, 34]}]}
+{"id": 59, "set": "tune", "style": "everyday", "question": "Who has to follow DORA?", "expected": [{"law": "DORA", "article": "Article 2", "pages": [24, 25]}]}
+{"id": 60, "set": "tune", "style": "everyday", "question": "I want to start a payment app. Do I need a licence?", "expected": [{"law": "PSD2", "article": "Article 11", "pages": [32, 33]}]}
+{"id": 61, "set": "tune", "style": "unanswerable", "question": "Which bank has the best savings account?", "expected": []}
+{"id": 62, "set": "tune", "style": "unanswerable", "question": "How do I unblock my Revolut account?", "expected": []}
+{"id": 63, "set": "visitor", "style": "everyday", "question": "As an Indian, can i open a bank account in EU ?", "expected": [{"law": "PAD", "article": "Article 15", "pages": [24, 24]}, {"law": "PAD", "article": "Article 16", "pages": [24, 25]}]}

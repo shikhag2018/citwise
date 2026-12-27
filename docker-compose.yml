@@ -1,0 +1,48 @@
+# Docker puts this name before its storage: reg-lens_db_data holds all laws and embeddings.
+# Without this line it uses the folder name. Don't change it, or the database looks empty.
+name: reg-lens
+
+services:
+  db:
+    image: pgvector/pgvector:pg18
+    container_name: reg-lens-db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reglens"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+  app:
+    environment:
+     DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+     GROQ_API_KEY: ${GROQ_API_KEY}  # comes from .env, like the values above
+     CEREBRAS_API_KEY: ${CEREBRAS_API_KEY:-}  # optional; ":-" = empty if it is not in .env
+     # Ollama runs on the Mac, outside Docker. Inside a container, "localhost" is the container
+     # itself, so we need this special name for the Mac. The OLLAMA_URL in .env is only for
+     # commands that you run on the Mac itself.
+     OLLAMA_URL: http://host.docker.internal:11434
+    build: .
+    container_name: reg-lens-app
+    command: uvicorn citewise.main:app --app-dir src --host 0.0.0.0 --port 8000 --reload --timeout-graceful-shutdown 3
+    # "3" = when the code changes, wait at most 3 seconds for open pages before restarting
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      # The PDFs for GET /laws/... They are too big for the image. "ro" = read only.
+      - ./data/raw/eu_banking:/app/data/raw/eu_banking:ro
+
+volumes:
+  db_data:

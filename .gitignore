@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+data/processed/
+# Virtual environments
+.venv
+.env
+.claude
+.md
+.ruff_cache
+.mypy_cache
+.DS_Store
+
+# Downloaded source documents (re-create with scripts/download_eu_regs.py)
+data/raw/**/*.pdf
+
+# Notes stay on this computer. Only the README goes to git.
+*.md
+!README.md
