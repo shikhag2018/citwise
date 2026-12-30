@@ -15,7 +15,16 @@ import time
 from citewise.llm import small_talk as router
 from citewise.llm.client import GROQ_SMALL, OLLAMA_SMALL, LLMError
 
-SMALL_TALK = ["Sure", "ok", "how are yoiu", "bonjour", "lol nice", "thanks a lot!", "who are you?"]
+# The exam. The AI never sees these lists, so don't copy them into its rules.
+SMALL_TALK = [
+    "Sure",
+    "ok",
+    "how are yoiu",
+    "bonjour",
+    "lol nice",
+    "thanks a lot!",
+    "who are you?",
+]
 REAL = [
     "hello, how much of my savings is protected?",
     "ok and for a joint account?",

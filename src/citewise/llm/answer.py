@@ -181,7 +181,7 @@ async def answer_question(
         # The AI router: "hi" or "sure" gets a friendly reply, no search. Not while we wait for
         # a reply to our own question, because then "ok" can be that reply.
         if not (history and history[-1].asks_back):
-            friendly = await small_talk(question)
+            friendly = await small_talk(question, history)
             if friendly is not None:
                 return Answer(text=friendly, sources={})
         desk = await front_desk(question, history)

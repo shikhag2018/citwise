@@ -37,7 +37,7 @@ class Message:
 
 @dataclass
 class FrontDesk:
-    question: str  # complete: you can understand it without the chat
+    question: str  # complete: you can understand it without the chat.
     ask: str | None  # what to ask the visitor first, or None if nothing is missing
     # Set if the message replies to our question back: the visitor's question before it.
     open_question: str | None = None
@@ -108,3 +108,5 @@ async def front_desk(message: str, history: list[Message]) -> FrontDesk:
         if question != message or not looks_like_question(message):
             open_question = history[-1].question or None
     return FrontDesk(question[:1000], ask or None, open_question)
+
+ssh-keygen -t ed25519 -C "shankarzkp@gmail.com"

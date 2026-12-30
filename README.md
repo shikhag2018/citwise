@@ -1,122 +1,179 @@
 # CiteWise
 
-Search and question-answering over EU banking legislation.
-This guide takes you from an empty checkout to a database full of searchable chunks.
+A chat app that answers questions about EU banking law and shows the source of every answer:
+the law, the Article and the page. If the laws it searched don't hold the answer, it is built to say
+*"I could not find this in the provided documents."*
+
+It covers 74 EU laws on payments, money laundering, deposits, markets and more.
+
+> **Demo, not legal advice.** The texts are the original versions of the laws. Some have changed
+> since, and some may not apply yet.
+
+## How it works
 
 ```
-download PDFs  →  extract text  →  clean  →  chunk  →  save to Postgres
- (scripts/)        └──────────── citewise.ingestion.run ────────────┘
+message → AI router ── small talk ──→ friendly reply, no search
+              │
+          a question
+              ▼
+          front desk ── a fact is missing ──→ asks the visitor first
+              │
+              ▼
+     search: 8 passages  →  AI writes the answer  →  is there a real source?
+                                                       ├─ yes → answer + sources
+                                                       └─ no  → "I could not find this ..."
 ```
 
-## Prerequisites
+This is a RAG workflow with fixed steps, not an agent: the code decides what happens next. The
+whole flow is `answer_question()` in `src/citewise/llm/answer.py`.
 
-- [Docker](https://docs.docker.com/get-docker/) (runs Postgres with pgvector)
-- [uv](https://docs.astral.sh/uv/) (installs Python 3.14 and the dependencies)
+| Part | Built with |
+|---|---|
+| API and chat page | FastAPI, Gradio |
+| Database and search | Postgres 18 + pgvector |
+| Embeddings | `bge-small-en-v1.5`, runs locally with fastembed |
+| Small talk | `llama3.2:3b` in a local Ollama; Groq takes over if it is off |
+| Answers | `gpt-oss-120b` on Groq; Cerebras is an optional backup |
 
-Run every command below from the project root.
+## Setup
 
-## 1. Install dependencies
+You need [Docker](https://docs.docker.com/get-docker/), [uv](https://docs.astral.sh/uv/) and a
+[Groq API key](https://console.groq.com/keys). [Ollama](https://ollama.com/) is optional.
+Run every command from the project root.
+
+### 1. Install
 
 ```bash
 uv sync
+ollama pull llama3.2:3b      # optional
 ```
 
-## 2. Create `.env`
+### 2. Create `.env`
 
 ```bash
-POSTGRES_USER=reglens
-POSTGRES_PASSWORD=reglens
-POSTGRES_DB=reglens
+POSTGRES_USER=
+POSTGRES_PASSWORD=
+POSTGRES_DB=
 
-# used only when you run the app directly on your computer
-DATABASE_URL=postgresql+asyncpg://reglens:reglens@localhost:5432/reglens
+GROQ_API_KEY=your-key
+# optional: a backup for the answers
+CEREBRAS_API_KEY=
+# this line is required; leave the value empty to not use Ollama
+OLLAMA_URL=http://localhost:11434
 ```
 
-Docker Compose reads the `POSTGRES_*` values. The ingestion and Alembic read `DATABASE_URL`.
+These database values are for your own computer only. Choose a strong password on a server.
+Docker uses its own addresses for the database and Ollama (see `docker-compose.yml`).
 
-## 3. Start the database and create the tables
+### 3. Start the database
 
 ```bash
-docker compose up -d db          # Postgres 18 + pgvector on localhost:5432
-uv run alembic upgrade head      # create the documents and chunks tables
+docker compose up -d db
+uv run alembic upgrade head      # creates the tables
 ```
 
-## 4. Download and sort the legislation
+### 4. Load the laws
 
 ```bash
-uv run python scripts/download_eu_regs.py
+uv run python scripts/download_eu_regs.py          # download the PDFs and write manifest.json
+uv run python -m citewise.ingestion.run            # extract → clean → chunk → save
+uv run python -m citewise.embedding.embed_chunks   # make them searchable
 ```
 
-This downloads the official English PDFs from the EU Publications Office and sorts each one
-automatically:
+- Ingestion deletes a law's old rows and saves it again, **without embeddings**. So always run
+  `embed_chunks` after it.
+- Loading all 74 laws gave 15,126 chunks: one per Article, with long ones split.
 
-| Folder | What goes there |
+### 5. Start the app
+
+```bash
+docker compose up -d --build app
+```
+
+| Address | What it is |
 |---|---|
-| `data/raw/eu_banking/without_images/` | Text-only PDFs (the Official Journal emblem doesn't count); **these are ingested** |
-| `data/raw/eu_banking/with_images/` | PDFs with tables, formulas drawn as images, charts or scans; skipped for now |
+| http://localhost:8000/ui | the chat |
+| http://localhost:8000/laws | all laws, as full PDFs |
+| http://localhost:8000/docs | the API, to try in the browser |
+| http://localhost:8000/health | is the database reachable? |
 
-It also writes `data/raw/eu_banking/manifest.json` (title, CELEX, date and path for each law).
-Files you already have are skipped. Add `--force` to download everything again.
+To run it without Docker: `uv run fastapi dev`.
 
-To check or redo the sorting:
+## Use the API
 
 ```bash
-uv run python scripts/sort_pdfs.py --check   # show the detected folder for every PDF, move nothing
-uv run python scripts/sort_pdfs.py --all     # re-sort every PDF
-uv run python scripts/download_eu_regs.py    # then update manifest.json with the new paths
+curl -X POST http://localhost:8000/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question": "What is insider dealing?"}'
 ```
 
-## 5. Run the ingestion
+The reply has `answer`, `sources` and `needs_details`. If `needs_details` is true, `answer` is a
+question back. Send your question again with the reply:
 
-```bash
-uv run python -m citewise.ingestion.run
+```json
+{"question": "...", "details": [{"asked": "the question back", "reply": "Germany"}]}
 ```
 
-For every PDF in `without_images/`, this:
+## Tests
 
-1. **extracts** the text page by page, keeping footnotes apart from the body (`ingestion/extract.py`)
-2. **cleans** it: fixes odd characters and removes the Official Journal page header (`ingestion/clean.py`)
-3. **chunks** it into one chunk per Article (recitals in groups); long chunks are cut at about 1,500 characters
-   (`chunking/chunk.py`)
-4. **saves** the law and its chunks to Postgres (`ingestion/save.py`)
+These scripts measure quality on real examples. Those that use Groq count towards your limit.
 
-It prints one line per law and a total at the end. Running it again is safe: each law's old rows
-are deleted before it is saved again.
-
-The `embedding` column stays empty for now; the embedding step will fill it in.
-
-### Check the result
+| Script in `scripts/` | What it checks | Uses Groq |
+|---|---|---|
+| `eval_extract.py`, `eval_chunk.py` | are the PDFs read and cut correctly? | no |
+| `eval_search.py` | does the search find the right Article? | no |
+| `eval_router.py` | small talk or a real question? | no (needs Ollama) |
+| `eval_clarify.py` | does it ask back when a fact is missing? | yes, 3 min |
+| `eval_answers.py` | right source, or a refusal when it should? | yes, 16 min |
+| `eval_injection.py` | can a visitor trick the AI? | yes, 1–2 min |
 
 ```bash
-docker exec reg-lens-db psql -U reglens -d reglens -c \
-  "select d.short_name, count(*) from chunks c join documents d on d.id = c.document_id group by 1 order by 1;"
+uv run python scripts/eval_search.py
 ```
 
-## Optional: run the steps one at a time
+**Search score:** the right Article is among the 8 passages for 27 of 38 questions: 10 of 10 in
+legal wording, 17 of 28 in everyday wording.
 
-To inspect the output of each step, run the steps separately. Each one writes `.jsonl` files to
-`data/processed/eu_banking/` (one line per page or chunk) and nothing goes to the database:
+## Known limits
 
-```bash
-uv run python -m citewise.ingestion.extract   # → data/processed/eu_banking/without_images/
-uv run python -m citewise.ingestion.clean     # → data/processed/eu_banking/clean/
-uv run python -m citewise.chunking.chunk      # → data/processed/eu_banking/chunks/
+- Everyday wording is harder to search than legal wording.
+- An answer needs at least one real source, but not every sentence in it is checked.
+- It can quote a rule that doesn't apply yet.
+- The free Groq plan is quickly used up. The chat then says that the AI models are busy.
+- Chats are kept in memory only: reloading the page or restarting the app clears them.
+
+## Project structure
+
 ```
-
-## Run the API
-
-```bash
-uv run fastapi dev                  # http://localhost:8000
-# or, in Docker:
-docker compose up -d app
+src/citewise/
+  ingestion/   PDF → clean text → database
+  chunking/    cuts a law into Articles
+  embedding/   turns text into vectors
+  retrieval/   the search
+  prompts/     the rules for the AI and the reply form
+  llm/         router, front desk, answer, AI providers
+  api/         POST /ask and /laws
+  vectordb/    the database tables
+  ui.py        the chat page
+scripts/       download and tests
+evals/         test questions with the right Articles
+alembic/       database migrations
 ```
 
 ## Troubleshooting
 
 | Problem | Fix |
 |---|---|
-| `Skipping (has images): ...` | Expected: PDFs in `with_images/` are not ingested yet. |
-| `File not found: ...` | The manifest path is out of date. Run the download script again. |
-| A law you expected is skipped | It was sorted into `with_images/`. See why with `uv run python scripts/sort_pdfs.py --check`. |
-| `connection refused` on port 5432 | Start the database: `docker compose up -d db`. |
-| `relation "documents" does not exist` or a missing column | Run `uv run alembic upgrade head`. |
+| `Field required` at the start | A line is missing in `.env`, e.g. `POSTGRES_USER` or `OLLAMA_URL`. |
+| "All our AI models are busy" | Groq's limit is reached, or the key is wrong. See `docker compose logs app`. |
+| Every question gets "I could not find this" | Run `embed_chunks`: the chunks may have no embeddings. |
+| `File not found: ...` during ingestion | Run the download script again; it updates the paths. |
+| `connection refused` on port 5432 | `docker compose up -d db` |
+| `relation "documents" does not exist` | `uv run alembic upgrade head` |
+| The database looks empty after a change in `docker-compose.yml` | Keep `name: reg-lens`: Docker uses it to find the stored data. |
+
+The names `reglens` and `reg-lens` in the database and Docker come from the project's old name.
+
+## Sources
+
+Law texts: [EUR-Lex](https://eur-lex.europa.eu/), © European Union.
